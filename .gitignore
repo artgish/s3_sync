@@ -1,0 +1,4 @@
+/s3_sync
+config.yaml
+inventory.csv
+error.tsv
