@@ -1,0 +1,24 @@
+inventory_file: inventory_file.csv # csv output file name to generate inventory file, this can be used later for batch retrieval, defaults to source_bucket_name_dest_bucket_name.csv
+workers: 0
+source:
+  bucket: s3_bucket_name # bucket name to pull objects from
+  region: se_region # region of the source bucket
+  prefix: s3_prefix # prefix of the objects to pull
+  endpoint: s3_endoint_url (default aws) # s3 api endpoint url defaults to aws
+  continuation_token: ""
+  auth:
+    type: assume_role
+    target: arn of assume role
+    # type: profile
+    # target: profile name
+    # type: file
+    # target: creds file
+destination:
+  bucket: s3_bucket_name # bucket name to put pulled objects from source
+  region: se_region # region of the destination bucket
+  prefix: s3_prefix # prefix of the objects to put, default to same key as source object
+  endpoint: s3_endoint_url (default aws) # s3 api endpoint url defaults to aws
+  storage_class: storage_class # storage class of uploaded object, valid values are: STANDARD, REDUCED_REDUNDANCY, STANDARD_IA, ONEZONE_IA, INTELLIGENT_TIERING, GLACIER, DEEP_ARCHIVE, OUTPOSTS, GLACIER_IR
+  auth:
+    type: profile
+    target: al-dev
